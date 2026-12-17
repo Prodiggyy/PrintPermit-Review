@@ -1,0 +1,7 @@
+{
+  "name": "printpermit-devnet",
+  "private": true,
+  "dependencies": {
+    "@offckb/cli": "0.5.1"
+  }
+}

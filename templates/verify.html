@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Verify a permit · PrintPermit{% endblock %}{% block content %}<section class="narrow editor"><h1>Verify a permit</h1><p class="intro">Check a signed file against Form Studio’s issuer key.</p>{% if result is not none %}<div class="verification" role="status"><h2>{{ 'Signature verified' if result else 'Verification failed' }}</h2>{% if info %}<p>{{ info.title }} · {% if info.through %}Unlimited through {{ info.through|date }} UTC{% else %}{{ info.quantity }} physical {{ 'copy' if info.quantity==1 else 'copies' }}{% endif %}</p>{% if info.ended %}<p>The monthly permission has ended.</p>{% endif %}<small>Issued {{ info.issued|date }} on {{ info.network }}</small>{% else %}<p>This file or reference could not be authenticated.</p>{% endif %}</div>
+{% if info %}<section class="check-model" hidden>
+  <h2>Does the print file match?</h2>
+  <p>Compare the STL with version {{ info.version }} on this signed permit. The file stays on this device.</p>
+  <label>Print file (.stl)<input type="file" id="check-model" accept=".stl" data-digest="{{ info.model_hash }}"></label>
+  <p role="status" id="model-result"></p>
+  <details class="disc"><summary>Expected SHA-256</summary><code>{{ info.model_hash }}</code></details>
+</section>{% endif %}{% endif %}<form method="post" action="/verify" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="{{ csrf() }}"><label>Signed permit (.json)<input type="file" name="permit" accept=".json,application/json" required></label><button class="primary">Verify signature <span>→</span></button></form><details class="disc"><summary>Issuer public key</summary><code>{{ pub }}</code><p>Ed25519 · Form Studio</p></details></section>{% endblock %}

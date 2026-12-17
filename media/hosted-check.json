@@ -1,0 +1,41 @@
+{
+  "online": "https://printpermit-production.up.railway.app",
+  "issuer": "4f4aff033b9362e6538d1328a3989dbec9dfe0dd0150dc6385f14b4671ee05bc",
+  "amount_test_ckb": 6,
+  "fee": 0,
+  "payment_hash": "de9ec7e7922b01857134537f9eeeb4ba8478b9aae0326fad2bf7f5c4a3630eab",
+  "signed": true,
+  "sha256": "c2392b04349d42681ac74db5d0f60e338d49682bcc197a708cca8f8c53a4fa4c",
+  "other_browser_denied": true,
+  "channel_ready_after_restart": true,
+  "same_signer_after_restart": true,
+  "same_download_after_restart": true,
+  "payment_22": {
+    "hash": "b3a6abddebfd0741c0171803c020cc48d3622e63ddff222a7117ff1e6e37c5ef",
+    "quantity": 11,
+    "unlimited": false,
+    "fee": 0
+  },
+  "payment_2": {
+    "hash": "25b99f85f9200bce00c04573a89ab6209c7b29161ea04b001153224faf6e3ddb",
+    "quantity": 3,
+    "unlimited": true,
+    "fee": 0
+  },
+  "cap_reuses_prior_permit": true,
+  "tampered_quantity_rejected": true,
+  "hidden_draft_then_published": true,
+  "after_sleep_and_restart": {
+    "settled_orders": 3,
+    "channel_ready": true,
+    "designer_earnings": 30,
+    "delivered_again": true,
+    "published_model_present": true
+  },
+  "new_purchase_after_network_restore": {
+    "shannons": 75000000,
+    "payment_hash": "334edf163417d886cd289c7dcb0ca4037887c4d2818c1d4e3446fc14ec44c529",
+    "signature_verified": true,
+    "download_sha256": "19b6547c5354fbfe8bbfa40d665d79e3e63681f9ecb7d065055637f295174a61"
+  }
+}

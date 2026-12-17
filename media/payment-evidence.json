@@ -1,0 +1,57 @@
+{
+  "network": "isolated CKB devnet",
+  "total_paid_CKB": 33,
+  "checked_at_utc": "2026-12-14T19:20:59.467850+00:00",
+  "orders": [
+    {
+      "model": "rill-pocket-tray",
+      "royalty_CKB": 6,
+      "payment_hash": "378a415edc4863d7833ea8ee5e6b832dcd42a939c2307d5b87acfa98ff24a6ee",
+      "buyer_status": "Success",
+      "seller_status": "Paid",
+      "fee_shannons": 0,
+      "download_matches_master_sha256": "1447a3288df5bd4c1b718ee888ddff6dd062471cfa058db9ff4377807295483a",
+      "signature_verified": true
+    },
+    {
+      "model": "arc-card-rest",
+      "royalty_CKB": 3,
+      "payment_hash": "a3f99ef5143e0ca1f565c042c3110e50651326368c4982dcdfc6eee3d7e03f39",
+      "buyer_status": "Success",
+      "seller_status": "Paid",
+      "fee_shannons": 0,
+      "download_matches_master_sha256": "19b6547c5354fbfe8bbfa40d665d79e3e63681f9ecb7d065055637f295174a61",
+      "signature_verified": true
+    },
+    {
+      "model": "pleat-stem-vase",
+      "royalty_CKB": 9,
+      "payment_hash": "5b5d5c995f7c23914509b2a9662e93aa315c143be2a306ccefd5ba6820b8471b",
+      "buyer_status": "Success",
+      "seller_status": "Paid",
+      "fee_shannons": 0,
+      "download_matches_master_sha256": "e7f7f07ad4b7334642c7067c3f6ce06e86e61f38d27890e019e5e4a8160134c6",
+      "signature_verified": true
+    },
+    {
+      "model": "helix-desk-cup",
+      "royalty_CKB": 6,
+      "payment_hash": "ea964d5baf8b5f4fc4b8541b00b40c0b5ce2bdc0a20826c5d55adfd05c7bb7e2",
+      "buyer_status": "Success",
+      "seller_status": "Paid",
+      "fee_shannons": 0,
+      "download_matches_master_sha256": "c2392b04349d42681ac74db5d0f60e338d49682bcc197a708cca8f8c53a4fa4c",
+      "signature_verified": true
+    },
+    {
+      "model": "arc-card-rest",
+      "royalty_CKB": 9,
+      "payment_hash": "9824a82ad192388df7c07d370c5aa712cdff1101a32f2508f511dd6dd1df3493",
+      "buyer_status": "Success",
+      "seller_status": "Paid",
+      "fee_shannons": 0,
+      "download_matches_master_sha256": "19b6547c5354fbfe8bbfa40d665d79e3e63681f9ecb7d065055637f295174a61",
+      "signature_verified": true
+    }
+  ]
+}

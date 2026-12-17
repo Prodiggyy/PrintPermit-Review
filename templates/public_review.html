@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Review license · PrintPermit{% endblock %}
+{% block content %}
+<section class="narrow estimate">
+  <a class="back" href="/m/{{ m.id }}?copies={{ quantity }}">← Back to model</a>
+  <h1>Review license</h1>
+  <p class="intro">Preview the royalty for this job. Payment unlocks the printable STL and a signed permit.</p>
+  <div class="item"><img src="{{ m.cover }}" alt=""><div><h2>{{ m.title }}</h2><p>{{ quantity }} {{ 'copy' if quantity==1 else 'copies' }} × {{ m.unit|ckb }} CKB <i>·</i> Version {{ m.version }}</p></div></div>
+  {% if m.cap %}
+  <div id="scenario-pick" hidden>
+    <h2>Compare orders this month</h2>
+    <div class="scenario-buttons" role="group" aria-label="Example payment history">
+      {% for s in scenarios %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="price-{{ loop.index }}">{{ s.label }}</button>{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  <div aria-live="polite" aria-atomic="true">
+    {% for s in scenarios %}
+    <div id="price-{{ loop.index }}" {% if not loop.first %}hidden{% endif %}>
+      {% if m.cap %}
+      <div class="cap">
+        <div class="cap-heading"><strong>Previously paid</strong><b>{{ s.paid|ckb }} of {{ m.cap|ckb }} CKB</b></div>
+        <progress value="{{ s.paid }}" max="{{ m.cap }}" aria-label="Example royalties already paid"></progress>
+        <p>{% if s.amount==0 %}The monthly permit already covers this job. No new payment.{% elif s.unlimited %}This order reaches the cap.{% if s.saved %} You save {{ s.saved|ckb }} CKB on this job.{% endif %}{% else %}After this job, {{ (m.cap-s.paid-s.amount)|ckb }} CKB remains to reach unlimited copies.{% endif %}</p>
+      </div>
+      {% endif %}
+      <dl class="ledger">
+        <div><dt>Print and sell</dt><dd>{% if s.unlimited %}Unlimited copies<br><small>Through {{ end|date }} UTC</small>{% else %}{{ quantity }} physical {{ 'copy' if quantity==1 else 'copies' }}{% endif %}</dd></div>
+        <div><dt>Maximum routing fee</dt><dd>0 CKB</dd></div>
+      </dl>
+      <div class="total"><div>This job <small>Devnet</small></div><strong>{{ s.amount|ckb }} <span>CKB</span></strong></div>
+    </div>
+    {% endfor %}
+  </div>
+  <a class="primary" href="/demo/">Watch the checkout <span>1:30</span></a>
+  <p class="demo-note">Test funds only. <a href="/shop/login">Sign in for your shop’s price →</a></p>
+  <details class="disc"><summary>License terms</summary><p>{{ m.terms.channels }} {{ m.terms.credit }} {{ m.terms.defects }} {{ m.terms.files }} No automatic renewal.</p></details>
+</section>
+{% endblock %}

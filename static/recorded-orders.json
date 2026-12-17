@@ -1,0 +1,29 @@
+[
+  {
+    "royalty_CKB": 6,
+    "fee_CKB": 0,
+    "payment_hash": "13c12d71bbccf7f6c7f41a0fd87475721e9bb8aebd23f96421b2d1982923049c",
+    "payer": "Success",
+    "designer": "Paid",
+    "network": "Fiber devnet",
+    "downloaded": "helix-desk-cup.stl",
+    "sha256": "c2392b04349d42681ac74db5d0f60e338d49682bcc197a708cca8f8c53a4fa4c",
+    "size": 7452084
+  },
+  {
+    "royalty_CKB": 22,
+    "fee_CKB": 0,
+    "payment_hash": "16849c25252584cc945668275bf8fb1220bbb68d0c1d97cc0632458b2f2d08ac",
+    "payer": "Success",
+    "designer": "Paid",
+    "network": "Fiber devnet"
+  },
+  {
+    "royalty_CKB": 2,
+    "fee_CKB": 0,
+    "payment_hash": "adba78ac016f697fadb3eb6c87d23ff63bf84e9237af0f42f4aaf163bbeb0396",
+    "payer": "Success",
+    "designer": "Paid",
+    "network": "Fiber devnet"
+  }
+]

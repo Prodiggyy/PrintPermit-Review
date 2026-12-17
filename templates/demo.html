@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}From three prints to a signed permit · PrintPermit{% endblock %}
+{% block content %}
+<article class="demo-page">
+  <a class="back" href="/">← Helix Desk Cup</a>
+  <h1>From three prints to a signed permit</h1>
+  <p class="intro">A customer wants three desk cups. Watch the shop pay the designer, unlock the print file and prove it can sell all three.</p>
+  <div class="film-layout">
+    <div>
+      <button type="button" id="play-walkthrough" class="film-poster" hidden><img src="/static/collection-still-life.webp" alt=""><span>▶ &nbsp; Play walkthrough <small>1:30</small></span></button>
+      <video controls playsinline preload="none" poster="/static/collection-still-life.webp" aria-label="PrintPermit checkout walkthrough with on-screen captions"><source src="/media/walkthrough.mp4" type="video/mp4"><a href="/media/walkthrough.mp4">Download the walkthrough</a></video>
+      <p id="film-fallback" hidden><a href="/media/walkthrough.mp4" download>Download the walkthrough to play it on your device</a></p>
+    </div>
+    <div class="chapters" role="group" aria-label="Jump to a chapter" hidden>
+      {% for time,stamp,chapter in [(0,'0:00','Set a price per copy'),(23.5,'0:23','Inspect the model'),(37.5,'0:37','Pay through Fiber'),(50.5,'0:50','Verify the signed permit'),(62,'1:02','Reach the monthly cap'),(82,'1:22','See designer earnings')] %}
+      <button type="button" data-time="{{ time }}"><span>{{ stamp }}</span>{{ chapter }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="proof">
+    <section>
+      <h2>Why do the next three cost less?</h2>
+      <p>After two orders the shop has paid 28 of the designer’s 30 CKB cap. The last three cups cost just 2 CKB. The shop can now print this design for the rest of the UTC month without paying again.</p>
+      <a class="text-link" href="{{ '/review/helix-desk-cup?copies=3' if hosted_demo and not session.buyer_authorized else '/' }}">{{ 'Compare all three prices' if hosted_demo and not session.buyer_authorized else 'Price a job' }} →</a>
+    </section>
+    <div>
+      <table aria-label="Recorded royalties for Helix Desk Cup">
+        <thead><tr><th>Job</th><th>Copies</th><th>Royalty</th></tr></thead>
+        <tbody><tr><th>First</th><td>3</td><td>6 CKB</td></tr><tr><th>Repeat</th><td>11</td><td>22 CKB</td></tr><tr><th>At the cap</th><td>3</td><td>2 CKB</td></tr></tbody>
+        <tfoot><tr><th>Total</th><td>17</td><td>30 CKB</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+  <section id="proof" class="proof sample" aria-labelledby="sample-title">
+    <div>
+      <h2 id="sample-title">Can someone change the quantity?</h2>
+      <p>Try changing a three-copy permit from a separate test order. Your browser checks the designer’s signature each time. The original stays intact.</p>
+      <a class="text-link" href="/static/example-permit.json" download>Download the signed example ↓</a>
+    </div>
+    <div class="sample-slip">
+      <div class="sample-product"><img src="/static/main.webp" width="56" height="52" loading="lazy" alt=""><div><strong>Helix Desk Cup</strong><small>Form Studio · Test permit</small></div></div>
+      <div class="sample-edit" hidden><label for="sample-qty">Copies</label><select id="sample-qty"><option value="3">3 · Original</option><option value="4">4 · Edited</option><option value="30">30 · Edited</option></select></div>
+      <p role="status" id="sample-result">The sample can be checked using the public key in the test results.</p>
+    </div>
+  </section>
+  <details class="disc" id="trial"><summary>What happened in the six-job test?</summary>
+    <p>We ran two sample shops on two local Fiber nodes. The first shop paid 30 test CKB across three cup orders. Another eight cups used its existing permit. The second shop paid 6 CKB for three cups. The first shop paid 3 CKB for three card rests. Both balances and the studio ledger agreed on 39 CKB.</p>
+    <p>The signed file digest matched the downloaded cup. PrusaSlicer produced 480 layers and estimated 73.81 g of filament for one cup. We did not physically print it. No outside shops took part.</p>
+    <a href="/static/trial.json" download>Download payment and slicing results</a>
+  </details>
+  <details class="disc"><summary>How payment unlocks the file</summary>
+    <p>Each order has its own encrypted STL. The server checks the shop’s payment and the designer’s invoice on two Fiber nodes. The payment secret unlocks the file, and a matching SHA-256 digest ties it to the version on the signed permit.</p>
+    <a href="/static/recorded-orders.json" download>Download the three recorded payment hashes</a>
+    {% if hosted_demo %}<p>A separate hosted test confirmed that the same file downloaded after a restart. Editing the signed quantity caused verification to fail.</p><a href="/media/hosted-check.json" download>Download the hosted test results</a>{% endif %}
+    <p>Across all four designs, five additional purchases settled for 33 test CKB.</p><a href="/media/payment-evidence.json" download>Download the catalog test results</a>
+  </details>
+  <p class="demo-note">Recorded with sample accounts and Fiber devnet funds. Permits are for evaluation only.
+  {% if preview_site %}This preview includes the catalog and pricing tools.{% elif session.buyer_authorized %}<a href="/">Open the model →</a>{% else %}<a href="/shop/login">Sign in to the test shop →</a>{% endif %}</p>
+</article>
+<script src="/static/sample.js" defer></script>
+{% endblock %}

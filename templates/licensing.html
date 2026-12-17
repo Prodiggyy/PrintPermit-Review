@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}How licensing works · PrintPermit{% endblock %}
+{% block content %}
+<article class="license-guide">
+  <a class="back" href="/models">← Model collection</a>
+  <header><h1>Your customer wants three prints.<br>Get permission to sell three.</h1>
+  <p>Keep your customer and your checkout. Pay the designer for the copies you sell and get the print file and signed permit together.</p></header>
+  <div class="guide-columns"><div class="guide-copy">
+    <h2>Choose what you’ll make</h2>
+    <p>Open a model, inspect its shape and enter the number of finished copies you plan to sell. Review the sales channels, credit and defective-print terms before you pay. Your customer buys from your shop as usual.</p>
+    <h2>Keep the file and the permission</h2>
+    <p>Once the payment reaches the designer, download the STL for printing and the signed permit for your records. Both stay accessible in <a href="{{ '/demo/' if preview_site else '/permits' }}">My permits</a>. Keep the digital file private.</p>
+    <h2>Pay less as orders add up</h2>
+    <p>If the designer sets a monthly cap, each royalty for that model counts toward it. Pay the last 2 CKB of a 30 CKB cap and you can sell as many copies as you like until the UTC month ends. There’s no automatic renewal. You can still use any copies left on earlier per-copy permits.</p>
+  </div><aside class="guide-example"><h2>A 30 CKB monthly cap</h2><p>Suppose a model costs 2 CKB per copy. Here’s what three copies cost at different points in the month.</p>
+    <dl><div><dt>First purchase</dt><dd>6 CKB</dd></div><div><dt>After paying 28 CKB</dt><dd>2 CKB</dd></div><div><dt>After reaching the cap</dt><dd>0 CKB</dd></div></dl>
+    <small>This demo uses test CKB on a private network. The direct payment has no routing fee.</small>
+  </aside></div>
+  <a class="secondary guide-action" href="/models">Explore the model collection →</a>
+</article>
+{% endblock %}

@@ -1,0 +1,42 @@
+{
+  "permit": {
+    "agreement": {
+      "amount": 600000000,
+      "buyer": "example-shop-A",
+      "listing": {
+        "cap": 3000000000,
+        "cover": "/static/main.webp",
+        "designer": "Form Studio",
+        "designer_id": "b42eff720d8f801edb81342ae55aa637474c38ee2d4780fb520571a951ad24b2",
+        "dims": "90.4 × 90.6 × 96 mm",
+        "gallery": true,
+        "hash": "c2392b04349d42681ac74db5d0f60e338d49682bcc197a708cca8f8c53a4fa4c",
+        "id": "helix-desk-cup",
+        "size": 7452084,
+        "terms": {
+          "channels": "Shop counter, online shop and marketplaces.",
+          "credit": "Credit Form Studio in the product listing or on the packaging.",
+          "defects": "Failed prints and unsold test pieces do not count.",
+          "files": "Keep the STL private. Do not distribute, sublicense or sell the digital file."
+        },
+        "title": "Helix Desk Cup",
+        "unit": 200000000,
+        "version": "1.0"
+      },
+      "max_fee": 0,
+      "month": "2026-12",
+      "network": "Devnet",
+      "order": "da8b882923c74c4f9c87a5a3430578ab",
+      "paid_before": 0,
+      "quantity": 3,
+      "through": null,
+      "unlimited": false
+    },
+    "fee": 0,
+    "issued": 1797464037,
+    "issuer_key": "b42eff720d8f801edb81342ae55aa637474c38ee2d4780fb520571a951ad24b2",
+    "payment_hash": "399b0f8b4d399a9710bc8b981e2c901570d186c8c421ca23b895e3d7b0f5376b",
+    "schema": "printpermit/1"
+  },
+  "signature": "AGesfbsRMxZh4S2YlM5WQVu3eJp3fL0PFdwIq/+iMKJ+Qlz6zHijpLcFrWdjVut+I4iYmX0Tuhbw5AnPDpH1Ag=="
+}

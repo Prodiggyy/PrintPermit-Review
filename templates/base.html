@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{% if not preview_site %}<meta name="csrf-token" content="{{ csrf() }}">{% endif %}<meta name="theme-color" content="#faf9f6"><title>{% block title %}PrintPermit{% endblock %}</title>
+{% if hosted_demo and ((request.endpoint == 'listing' and m and not draft) or request.endpoint == 'demo') %}
+{% set film = request.endpoint == 'demo' %}
+{% set url = 'https://' ~ request.host ~ ('/demo/' if film else '/m/' ~ m.id) %}
+{% set headline = 'From three prints to a signed permit' if film else m.title ~ ' · Commercial print license' %}
+{% set description = 'Watch a print shop pay a designer through Fiber, download the STL and verify its permit in 90 seconds. Recorded with test funds.' if film else 'Price a job at ' ~ (m.unit|ckb) ~ ' CKB per copy. Preview the model, license terms and signed permit workflow with test funds.' %}
+{% set cover = '/static/share-demo.jpg' if film else ('/static/share-' ~ m.id ~ '.jpg' if product.preview else m.cover) %}
+<link rel="canonical" href="{{ url }}">
+<meta name="description" content="{{ description }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PrintPermit">
+<meta property="og:title" content="{{ headline }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:image" content="https://{{ request.host }}{{ cover }}">
+<meta property="og:image:alt" content="{{ 'PrintPermit walkthrough with four Form Studio designs' if film else product.views[0].alt }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
+<link rel="stylesheet" href="/static/site.css"><link rel="icon" href="/static/mark.svg"><script src="/static/site.js" defer></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="brand" href="/" aria-label="PrintPermit home"><img src="/static/mark.svg" width="29" height="30" alt="">PrintPermit</a>
+{% if (shop_trial or invite_only) and not session.buyer_authorized and not session.designer %}{% if hosted_demo %}<nav aria-label="Main navigation"><a class="permits-link" href="/models">Models</a><a class="permits-link" href="/demo/">Watch demo</a><a class="permits-link" href="/shop/login">Sign in</a></nav>{% else %}<span class="muted">Private shop test</span>{% endif %}{% else %}<nav aria-label="Main navigation"><a class="permits-link" href="/models" {% if request.endpoint=="collection" %}aria-current="page"{% endif %}>Models</a>{% if preview_site %}<a class="permits-link" href="/licensing/">Licensing</a><a class="permits-link" href="/demo/">Demo</a>{% else %}{% if hosted_demo and session.designer and not session.buyer_authorized %}<a class="permits-link" href="/studio">Studio</a>{% else %}<a class="permits-link" href="/permits">My permits</a>{% endif %}<details class="account"><summary><span class="shop-mark" aria-hidden="true">{% if session.designer %}FS{% else %}CP{% endif %}</span><span class="account-name">{% if session.designer %}Form Studio{% else %}Cedar Print Co.{% endif %}</span><span class="chev"></span><span class="sr">Account menu</span></summary><div class="menu">{% if hosted_demo and session.designer and not session.buyer_authorized %}<small>Designer account</small><strong>Form Studio</strong>{% else %}<small>Shop account</small><strong>Cedar Print Co.</strong><a href="/permits">My permits</a>{% endif %}<a href="/verify">Verify a permit</a>{% if hosted_demo %}<a href="/demo/">Watch demo</a>{% endif %}{% if public_mode and not session.buyer_authorized %}<a href="/shop/login">Sign in to shop</a>{% endif %}{% if not shop_trial and (not invite_only or session.designer) %}<a href="/studio">Designer studio</a>{% endif %}{% if public_mode and session.buyer_authorized %}<form action="/shop/logout" method="post"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button>Sign out of shop</button></form>{% endif %}{% if session.designer %}<form action="/studio/logout" method="post"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button>Sign out of studio</button></form>{% endif %}</div></details>{% endif %}</nav>{% endif %}</div></header>
+<aside class="review-note" aria-label="Review files"><strong>Public review copy</strong> · The catalog shows the original designs. Downloads use simple test shapes. Studio uploads use your own files.</aside>
+<main id="main" tabindex="-1">{% block content %}{% endblock %}</main></body></html>

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Model collection · PrintPermit{% endblock %}
+{% block content %}
+<section class="catalog">
+  <div class="catalog-lead">
+    <div class="catalog-intro">
+      <h1>License a 3D model.<br>Sell your prints.</h1>
+      <p>Pay the designer for the copies you need. Get the printable file and a signed permit to sell those prints to your customers.</p>
+      <a class="text-link" href="/licensing">How licensing works <span aria-hidden="true">→</span></a>
+    </div>
+    <img class="collection-photo" src="/static/collection-still-life.webp" alt="Four Form Studio designs on a warm studio surface: a burnt-orange desk cup, an olive pocket tray, a sand-colored stem vase and a blue card rest." fetchpriority="high">
+  </div>
+  <div class="collection-heading"><h2>Model collection</h2><span>{{ listings|length }} {{ 'design' if listings|length == 1 else 'designs' }}</span></div>
+  <div class="model-grid">
+  {% for m,product in listings %}
+    <article class="catalog-object">
+      <a href="/m/{{ m.id }}" class="object-link">
+        <img src="{{ m.cover }}" alt="{{ product.views[0].alt }}" loading="lazy" width="600" height="454">
+        <h3>{{ m.title }}</h3>
+      </a>
+      <p class="object-credit">{{ m.designer }}{% if product.finish %} · {{ product.finish }}{% endif %}</p>
+      {% if product.intro %}<p class="object-summary">{{ product.intro }}</p>{% endif %}
+      <div class="object-price">{{ m.unit|ckb }} CKB <span>per copy</span></div>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}
