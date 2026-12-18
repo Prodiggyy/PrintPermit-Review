@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrintPermit · The pitch</title>
+<meta name="description" content="Why pay for a whole catalog to sell three prints? Watch the 83-second pitch for PrintPermit and check the numbers behind it.">
+<meta property="og:title" content="PrintPermit · You can print it. Can you sell it?">
+<meta property="og:description" content="An 83-second pitch for per-order 3D print licensing, powered by Nervos Fiber.">
+<meta property="og:image" content="https://prodiggyy.github.io/PrintPermit-Review/poster.jpg">
+<meta property="og:url" content="https://prodiggyy.github.io/PrintPermit-Review/">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./mark.svg">
+<style>
+@font-face{font-family:Inter;src:url('./inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#202a25;--dim:#565d56;--line:#d6d7ce;--pine:#103c33;--copper:#9a3e1a}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ef;color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main,header,footer{width:min(1120px,calc(100% - 88px),max(840px,calc(177.78svh - 347px)));margin:auto}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--copper)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ea8041;outline-offset:4px}
+button{color:inherit;cursor:pointer;border:0;background:transparent;font:inherit;padding:0}
+header,footer,nav,.brand,.line,.start,.section{display:flex;align-items:center}
+header,footer,.line,.section{justify-content:space-between}
+header{min-height:82px}
+.brand{font-size:25px;font-weight:710;letter-spacing:-1.2px;gap:9px;text-decoration:none}
+.brand img{width:27px}nav{gap:28px;font-size:14px;font-weight:560}
+nav a{text-decoration:none}nav a:after{content:' ↗';font-size:15px}
+.screen{position:relative;isolation:isolate}
+video{display:block;border-radius:12px;background:#102d28;width:100%;aspect-ratio:16/9;outline-offset:4px}
+.start{position:absolute;bottom:8%;left:5.7%;background:#fffdf5;color:#102d28;border-radius:50px;gap:12px;font-size:16px;font-weight:650;padding:13px 22px;box-shadow:0 3px 14px #09231c35}
+.start svg{width:16px;height:16px}
+.start span{font-weight:460;color:var(--dim);font-size:14px}
+.start:hover{background:#ceefbc}
+[hidden]{display:none!important}
+.line{gap:15px;flex-wrap:wrap;padding:15px 0 19px}
+h1{font-weight:610;font-size:18px;letter-spacing:-.45px;margin:0}
+.line a{font-size:14px;color:var(--dim)}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:44px}
+.chapters button{padding-top:11px;text-align:left;border-top:2px solid #d5d6cc;font-weight:550;font-size:15px}
+.chapters button:hover,.chapters button[aria-current=true]{border-color:var(--copper);color:var(--copper)}
+.chapters small,.tag{color:var(--copper);font-size:12px;letter-spacing:1px;font-weight:570;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.chapters small{margin-right:10px}
+details{border-top:1px solid var(--line)}
+summary{font-weight:570;padding:22px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font-size:18px;letter-spacing:-.4px}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:22px;color:var(--pine)}details[open] summary:after{content:'−'}
+h2{font:normal clamp(28px,4vw,43px)/1.15 Georgia,serif;letter-spacing:-.8px;margin:0 0 10px}
+p{color:var(--dim);margin:0 0 18px;max-width:76ch}
+p a,.note a{color:var(--copper)}
+.transcript{padding:0 0 16px}
+.transcript p{display:grid;grid-template-columns:56px 1fr;align-items:start;padding:0 0 1px}
+.transcript button{text-align:left;font-variant-numeric:tabular-nums;color:var(--copper);font-size:14px}
+section{padding-bottom:24px}
+.sheet{background:#e8eee3;border-radius:10px;padding:26px 30px;margin:28px 0}
+.sheet p{font-size:14px;line-height:1.5;margin:15px 0 0}
+.sheet label{font-weight:550}
+input{font:inherit;max-width:136px;color:#203b30;background:#fffef8;border:1px solid #9aafa2;border-radius:6px;padding:6px 10px}
+.section{gap:18px;flex-wrap:wrap}
+figcaption{font-size:14px;color:var(--dim)}
+figure{margin:21px 0 0}
+output{color:var(--pine);font-size:clamp(24px,3vw,38px);font-weight:600;letter-spacing:-1px;line-height:1.4}
+.note{color:var(--dim);font-size:14px;margin:6px 0 32px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;gap:24px;color:var(--dim);font-size:13px}
+@media(max-width:760px){header,footer,main{width:calc(100% - 34px)}header{min-height:70px}nav{gap:15px;font-size:12px}.brand{font-size:21px;gap:6px}.brand img{width:22px}.chapters{grid-template-columns:repeat(2,1fr);margin-bottom:26px}.chapters button{font-size:13px}.chapters small{font-size:11px}.start{padding:8px 13px;font-size:13px;bottom:7%;gap:7px}.start svg{width:11px;height:11px}.start span{font-size:11px}.line{gap:8px}.line a{font-size:12px}h1{font-size:14px}summary{font-size:16px}.section{gap:8px}.sheet{padding:17px}.sheet label{font-size:14px}.section figure{width:100%;margin:9px 0 0}.transcript p{grid-template-columns:49px 1fr}body{font-size:15px}footer{font-size:11px}video{border-radius:8px}}
+@media(max-width:380px){nav a:after{content:''}nav{gap:11px}.brand{font-size:18px}.chapters small{margin-right:5px}.line h1{font-size:13px}}
+</style></head>
+<body><header><a class="brand" href="./"><img src="./mark.svg" alt="">PrintPermit</a><nav aria-label="Project"><a href="https://printpermit-production.up.railway.app/demo/">Demo</a><a href="https://github.com/Prodiggyy/PrintPermit-Review">Source</a></nav></header>
+<main><div class="screen">
+<video id="film" playsinline controls preload="metadata" aria-label="PrintPermit pitch with English captions" poster="poster.jpg" src="PrintPermit-pitch.mp4">Your browser cannot play this video. <a href="./PrintPermit-pitch.mp4">Open the MP4</a>.</video>
+<button id="play" class="start" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1 15 8 2 15Z"/></svg>Play pitch <span>1:23</span></button>
+</div>
+<div class="line"><h1>PrintPermit · The pitch</h1><a href="PrintPermit-pitch.mp4" download>Download MP4 ↓</a></div>
+<div class="chapters" aria-label="Pitch chapters"><button data-start="0"><small>0:00</small>The order</button><button data-start="23.67"><small>0:24</small>The market</button><button data-start="50.58"><small>0:51</small>Why Fiber</button><button data-start="66.75"><small>1:07</small>Test results</button></div>
+<details><summary>Read the transcript</summary><div class="transcript"><p><button data-start="0.000" aria-label="Play from 0:00">0:00</button><span>You can 3D print this cup. But can you sell it?</span></p>
+<p><button data-start="3.708" aria-label="Play from 0:04">0:04</button><span>A print shop has an order for three. The designer wants a royalty without chasing a five-dollar invoice.</span></p>
+<p><button data-start="10.250" aria-label="Play from 0:10">0:10</button><span>That’s why I built PrintPermit. The designer sends one link. The shop pays for three copies and keeps a signed permit.</span></p>
+<p><button data-start="17.750" aria-label="Play from 0:18">0:18</button><span>Hit the designer’s cap, and every extra copy of that design is covered for the rest of the month.</span></p>
+<p><button data-start="23.667" aria-label="Play from 0:24">0:24</button><span>On MakerWorld alone, commercial licenses earn creators nearly $150,000 a month.</span></p>
+<p><button data-start="30.375" aria-label="Play from 0:30">0:30</button><span>I checked 75 monthly plans. The median starting price was $10.20.</span></p>
+<p><button data-start="36.708" aria-label="Play from 0:37">0:37</button><span>For three cups, I’d test $5.25. $4.50 for the designer. 75 cents for PrintPermit.</span></p>
+<p><button data-start="44.542" aria-label="Play from 0:45">0:45</button><span>At 10,000 billable copies a month, that’s $2,500 in fees before costs.</span></p>
+<p><button data-start="50.583" aria-label="Play from 0:51">0:51</button><span>Here’s why Nervos matters. Fiber lets both sides reuse one payment channel, so small royalties don’t need a new blockchain transaction each time.</span></p>
+<p><button data-start="59.833" aria-label="Play from 1:00">1:00</button><span>The payment reveals the key that opens the encrypted print file. The shop can check that the file matches its permit.</span></p>
+<p><button data-start="66.750" aria-label="Play from 1:07">1:07</button><span>In six test orders, five payments settled on Fiber. The cap covered eight extra cups at no charge.</span></p>
+<p><button data-start="73.958" aria-label="Play from 1:14">1:14</button><span>Next, I’ll ask one designer to send that link to five shops. The real test? Who comes back for a second order?</span></p></div>
+<p class="note">The narration uses a synthetic voice. English captions are included in the video. <a href="PrintPermit-pitch.srt" download>Download subtitles</a></p></details>
+<details><summary>Check the market and the math</summary>
+<section><h2>What is one small order worth?</h2>
+<p>Three cups at a proposed $1.50 royalty and $0.25 service fee per copy come to $5.25. The designer gets $4.50, and PrintPermit earns $0.75 before expenses. These are US dollar assumptions. The current app uses test CKB and collects no fee.</p>
+<p>In November 2026, <a href="https://blog.bambulab.com/first-time-together-makerworld-makers-from-across-the-u-s-meet-in-san-jose/">Bambu Lab reported</a> nearly $150,000 a month in commercial licensing earnings for MakerWorld creators. This shows spending in an existing market. How many buyers would switch to per-order licensing is still unknown.</p>
+<p>Of 82 open offers reviewed on <a href="https://sellthatprint.com/">SellThatPrint</a> on December 16, 2026, 75 had a monthly starting price. The median was $10.20. Six copies at our proposed price would cost $10.50, so a monthly plan may be cheaper by then if it covers the same design and rights. That makes a shop buying occasional designs from several creators the first audience to test.</p>
+<p>The 10,000-copy example could mean 500 active designers averaging 20 billable copies each month. For a smaller pilot, try 150 copies. That’s 10 designers with five three-copy jobs apiece. The designer can send a link when a shop asks for permission.</p>
+<div class="sheet">
+<div class="section"><label for="units">Billable copies per month</label><input type="number" id="units" min="0" step="1" max="10000000" value="10000"></div>
+<div class="section" aria-live="polite"><figure><figcaption>Shop payments</figcaption><output id="gross">$17,500</output></figure><figure><figcaption>Designer royalties</figcaption><output id="designer">$15,000</output></figure><figure><figcaption>Fees before costs</figcaption><output id="fees">$2,500</output></figure></div>
+<p>Count only copies that incur a full fee before the monthly cap. These are scenarios. There have been no commercial sales.</p></div>
+<p>The 75-cent fee from a three-copy order pays for 135 seconds of support at $20 an hour before hosting, liquidity, refunds or acquisition costs. The test that matters is whether shops return and can place orders without assistance. <a href="https://github.com/Prodiggyy/PrintPermit-Review/blob/main/docs/business.md">Read the job cost breakdown</a>.</p>
+</section></details>
+<details><summary>How Nervos Fiber powers delivery</summary><section>
+<p>Opening a <a href="https://www.fiber.world/docs/concept/liquidity/overview">Fiber channel</a> locks funds on Nervos CKB. Once the channel is funded, each order can update the two balances without its own on-chain transaction. The channel needs enough spendable balance in the direction of payment.</p>
+<p>PrintPermit encrypts a fresh copy of the file for each paid order. The seller’s invoice commits to the hash of the key. After both nodes confirm payment, the service checks the returned secret against that hash. PrintPermit signs the permit. On download, it uses the secret to open the file and checks the file’s fingerprint against the permit. <a href="https://www.fiber.world/docs/build/encrypted-data-payment">See Fiber’s encrypted delivery example</a>.</p>
+<p>Two sample shops placed six orders on a private devnet. Five payments moved 39 test CKB. The fourth job reused a monthly permit. One operator controls both nodes and the signing key during testing. The permits are for evaluation only. <a href="https://printpermit-production.up.railway.app/static/trial.json">Check the original trial</a> or <a href="https://github.com/Prodiggyy/PrintPermit-Review/blob/main/docs/testing.md">repeat it with sample files</a>.</p>
+</section></details>
+</main>
+<footer><span>PrintPermit by Prodigyy</span><a href="https://printpermit-production.up.railway.app/">Open the storefront ↗</a></footer>
+<script>
+const film=document.getElementById('film'),play=document.getElementById('play'),chapters=[...document.querySelectorAll('.chapters button')];
+film.controls=false;play.hidden=false;
+function watch(t){
+play.hidden=true;film.controls=true;
+if(t!==undefined)film.currentTime=t;
+film.play().catch(()=>{film.controls=true});
+}
+play.onclick=()=>watch();film.addEventListener('click',()=>{if(!film.controls)watch()});
+film.addEventListener('play',()=>{play.hidden=true;film.controls=true});
+document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{watch(Number(b.dataset.start));if(film.getBoundingClientRect().top<0)film.scrollIntoView({block:'center'})});
+function active(){const a=chapters.filter(b=>Number(b.dataset.start)<=film.currentTime+.01).pop();chapters.forEach(b=>b.setAttribute('aria-current',b===a?'true':'false'))}
+film.ontimeupdate=active;active();
+const input=document.getElementById('units'),fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+input.oninput=()=>{for(const [id,rate] of [['gross',1.75],['designer',1.5],['fees',.25]])document.getElementById(id).value=input.value!==''&&input.validity.valid?fmt.format(input.valueAsNumber*rate).replace(/\.00$/,''):'—'};
+</script></body></html>
